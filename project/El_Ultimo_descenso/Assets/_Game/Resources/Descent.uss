@@ -1,0 +1,81 @@
+.descent-action {
+    background-image: none;
+    background-color: #162931;
+    color: #edf4ee;
+    border-width: 1px;
+    border-color: #957856;
+    border-radius: 2px;
+    -unity-font-style: bold;
+}
+.descent-action:focus, .descent-action:hover {
+    background-color: #742e26;
+    color: #ffdfa0;
+    border-color: #edbd6c;
+    border-left-width: 3px;
+    border-right-width: 3px;
+}
+.descent-action:active {
+    background-color: #ffda90;
+    color: #10232c;
+}
+.descent-action:disabled {
+    background-color: #151f27;
+    border-color: #35434b;
+    color: #9daeb6;
+    opacity: 1;
+}
+#modal-content .unity-scroller--vertical {
+    width: 14px;
+}
+#modal-content .unity-base-slider__dragger {
+    background-color: #ceaa67;
+}
+
+.saga-panel {
+    position: absolute;
+    padding: 9px 14px;
+    background-color: rgba(8, 20, 27, 0.94);
+    border-width: 1px;
+    border-color: #966e42;
+}
+.saga-meter {
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    min-height: 24px;
+}
+.saga-meter .unity-progress-bar__background {
+    background-color: #36161d;
+    border-color: #bc9157;
+    border-width: 1px;
+    border-radius: 2px;
+    flex-grow: 1;
+    overflow: hidden;
+}
+.saga-meter .unity-progress-bar__progress {
+    background-color: #ad3430;
+    border-top-width: 2px;
+    border-top-color: #db6252;
+    border-bottom-width: 3px;
+    border-bottom-color: #751f24;
+    border-radius: 0;
+}
+.saga-meter .unity-progress-bar__title {
+    color: #fff4d8;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #39131a;
+}
+#boss-health .unity-progress-bar__progress {
+    background-color: #902942;
+}
+#player-health.wounded .unity-progress-bar__progress {
+    background-color: #e54727;
+}
+#interaction-prompt {
+    border-width: 1px;
+    border-color: #c2995e;
+    color: #ffda92;
+    -unity-font-style: bold;
+}

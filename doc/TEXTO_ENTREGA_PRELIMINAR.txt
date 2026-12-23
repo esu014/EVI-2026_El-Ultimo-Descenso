@@ -1,0 +1,18 @@
+El Último Descenso
+Proyecto: https://github.com/esu014/EVI-el_ultimo_descenso
+
+Integrantes y reparto de responsabilidades:
+- Carlos Cebellán Férriz: personaje y combate.
+- Iris María Lorente Cutanda: enemigos y jefes.
+- Pablo Raga Riera: salas, progresión y guardado.
+- Enrique Sopeña Urbano: menús, interfaz y sonido provisional.
+
+Este reparto nos sirve para organizarnos, pero todos hemos colaborado en distintas partes del desarrollo. Hemos priorizado tener un MVP jugable y dejado el acabado gráfico y las animaciones para después.
+
+Ya tenemos el recorrido completo por las dos regiones, combate, enemigos y jefes, bendiciones, mejoras permanentes y guardado. También están integrados la historia, el desenlace y los menús. El jugador puede morir, volver al Valhalla, mejorar y comenzar otro intento.
+
+Lo más complicado ha sido conectar las salas, conservar correctamente el progreso y coordinar los ataques de los enemigos. Nos queda probar más partidas, ajustar la dificultad y mejorar la presentación y el sonido.
+
+Hemos trabajado en varias sesiones compartidas, sin llevar un registro de horas. Como previsión inicial, estimamos otras 16-28 horas de equipo para pruebas, ajustes y correcciones, sin contar la producción del arte definitivo.
+
+Adjuntamos el GDD actualizado al estado del proyecto.

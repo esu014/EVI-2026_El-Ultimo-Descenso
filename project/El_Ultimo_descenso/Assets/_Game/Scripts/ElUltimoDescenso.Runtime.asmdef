@@ -1,0 +1,5 @@
+{
+  "name": "ElUltimoDescenso.Runtime",
+  "rootNamespace": "ElUltimoDescenso",
+  "references": ["Unity.InputSystem"]
+}

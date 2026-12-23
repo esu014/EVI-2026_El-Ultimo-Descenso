@@ -1,0 +1,6 @@
+{
+  "name": "ElUltimoDescenso.Editor",
+  "rootNamespace": "ElUltimoDescenso.Editor",
+  "references": ["ElUltimoDescenso.Runtime"],
+  "includePlatforms": ["Editor"]
+}

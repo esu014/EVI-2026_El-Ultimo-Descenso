@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[margin=2.2cm,headheight=15pt]{geometry}
+\usepackage{lmodern,microtype,graphicx,tabularx,array,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{enumitem,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173344}
+\definecolor{gold}{HTML}{A67C39}
+\definecolor{pale}{HTML}{EEF3F5}
+\definecolor{muted}{HTML}{526574}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection.}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}EL ÚLTIMO DESCENSO}
+\fancyhead[R]{\small\color{muted}GDD definitivo · v1.0}
+\fancyfoot[L]{\footnotesize EVI · GDD definitivo}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\hypersetup{pdftitle={El Último Descenso - GDD definitivo v1.0},pdfauthor={Equipo EVI}}
+\newcommand{\pendiente}[1]{\par\begingroup\small\color{muted}\textbf{Pendiente de equipo:} #1\par\endgroup}
+\newcommand{\nota}[1]{\par\begingroup\small\color{muted}#1\par\endgroup}
+\tikzset{box/.style={draw=ink,fill=pale,rounded corners=3pt,align=center,font=\small,text width=3.1cm,minimum height=1cm},arr/.style={-{Stealth[length=2mm]},thick,draw=ink}}
+
+\newcommand{\integrantes}{Pablo Raga Riera\\Enrique Sopeña Urbano\\Carlos Cebellán Férriz\\Iris María Lorente Cutanda}
+
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection.}{.5em}{}
+\titlespacing*{\subsubsection}{0pt}{3pt}{4pt}
+% Fichas visuales: las imágenes se escalan proporcionalmente, sin deformación.
+\newcommand{\fichavisual}[4]{\par\noindent
+\begin{minipage}[c]{.24\linewidth}\centering
+\includegraphics[width=\linewidth,height=#4,keepaspectratio]{assets/#2.jpg}
+\end{minipage}\hfill\begin{minipage}[c]{.72\linewidth}
+\subsubsection{#1}\small #3
+\end{minipage}\par\vspace{5pt}}
+\newcommand{\conceptonivel}[3]{\par\noindent
+\begin{minipage}[c]{.53\linewidth}\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{assets/#2.jpg}\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\subsubsection{#1}\small #3\end{minipage}\par\vspace{9pt}}
+
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}
+    \color{ink}
+    {\small PROYECTO EVI\hfill DOCUMENTO DE DISEÑO\par}
+    \vspace*{3cm}
+    {\Huge\bfseries EL ÚLTIMO\\[6pt] DESCENSO\par}
+    \vspace{.6cm}\textcolor{gold}{\rule{6cm}{2pt}}\par
+    \vspace{.6cm}
+    {\Large Un guerrero dispuesto a renunciar al Valhalla\\para reunirse con su amada.\par}
+    \vspace{1.5cm}
+    {\large Game Design Document\\Versión definitiva 1.0 · 2 de diciembre de 2026\par}
+    \vfill
+    \textbf{Equipo de desarrollo}\par\integrantes
+    \vspace{.8cm}
+    \nota{Versión definitiva para la entrega preliminar. El proyecto dispone de un MVP jugable; el acabado gráfico y las animaciones continúan siendo provisionales.}
+\end{titlepage}\hypersetup{pageanchor=true}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vfill
+\nota{\textbf{Estado del documento.} GDD definitivo actualizado el 02/12/2026. El proyecto se desarrolla en Unity 6.4 (6000.4.8f1) y dispone de un MVP jugable con combate, dos regiones, enemigos y guardianes, bendiciones, mejoras permanentes, guardado, narrativa y desenlace. También están integrados la presentación inicial, los menús, los créditos y el audio provisional. Se ha priorizado el recorrido funcional completo; quedan pendientes el acabado gráfico, las animaciones y la revisión de dificultad y presentación mediante más partidas. Se mantienen el diseño, la organización y la planificación del documento original; las imágenes conceptuales siguen siendo propuestas visuales.}
+\clearpage
+\section{Presentación del proyecto}
+\textbf{El Último Descenso}\par
+\textit{Un guerrero dispuesto a renunciar al Valhalla para reunirse con su amada.}
+El Último Descenso es un roguelite de acción 2D para PC y un solo jugador, con vista cenital y combate por habitaciones, inspirado libremente en la mitología nórdica. El jugador controla a Björn, un guerrero elegido para el Valhalla que desciende al reino de Hel para reunirse con su amada Sigrid. Para avanzar debe combatir con su hacha, esquivar ataques y obtener bendiciones que modifican sus capacidades durante cada intento. También reúne recuerdos con los que desbloquea mejoras permanentes. Cada derrota lo devuelve al Valhalla, por lo que su objetivo final será romper ese vínculo y permanecer junto a Sigrid.
+
+\vspace{.5cm}
+\begin{center}\includegraphics[width=\linewidth]{assets/presentacion-concepto.jpg}\end{center}
+\nota{Figura 1. Concepto de ambientación: Björn ante el descenso hacia Hel. Imagen generada con IA (ImageGen, 16/10/2026); no es una captura del juego ni fija la cámara de combate.}
+\subsection*{Lectura visual propuesta}
+La figura aislada y el hacha presentan al protagonista; la piedra, la niebla y los tonos fríos anuncian Hel. La luz cálida de origen contrasta con el destino. La ilustración comunica el tono del viaje, mientras que las salas del MVP utilizan una cámara cenital fija y señales de combate legibles.
+\clearpage
+\section{Planificación del desarrollo}
+\subsection{Equipo y responsabilidades}
+El equipo está formado por Pablo Raga Riera, Enrique Sopeña Urbano, Carlos Cebellán Férriz e Iris María Lorente Cutanda. Todos participarán en diseño, pruebas y documentación. El reparto inicial de áreas se ha realizado aleatoriamente y podrá ajustarse según la carga de trabajo. La creación de recursos audiovisuales se compartirá entre los integrantes.
+\par
+\begin{tabularx}{\linewidth}{p{3.6cm}p{3.0cm}Y}
+    \toprule\textbf{Integrante} & \textbf{Área}          & \textbf{Tareas}                                             \\\midrule
+    Carlos Cebellán Férriz      & Personaje y combate    & Movimiento, ataque, esquiva, salud y daño.                  \\
+    Iris María Lorente Cutanda  & Enemigos y guardianes  & Comportamientos, patrones de ataque y jefes.                \\
+    Pablo Raga Riera            & Niveles y progresión   & Habitaciones, conexiones, recompensas, mejoras y guardado.  \\
+    Enrique Sopeña Urbano       & Interfaz y audiovisual & Menús, HUD e integración de gráficos, animaciones y sonido. \\\bottomrule
+\end{tabularx}
+\par
+\subsection{Fases y resultados}
+\par
+\begin{tabularx}{\linewidth}{p{3.4cm}Y}
+    \toprule\textbf{Fase} & \textbf{Resultado verificable}                                                          \\\midrule
+    Diseño inicial        & Mecánicas, herramientas y responsabilidades acordadas.                                  \\
+    Prototipo             & Una sala donde Björn pueda combatir contra un enemigo, recibir daño y morir.            \\
+    Ciclo de partida      & Salas conectadas, recompensas y regreso al Valhalla conservando el progreso permanente. \\
+    Contenido             & Recorrido con enemigos, guardianes y escenas narrativas.                                \\
+    Integración           & Interfaz, arte y sonido incorporados; primera revisión de dificultad.                   \\
+    Entrega               & Recorrido comprobado, errores principales corregidos y GDD actualizado.                 \\\bottomrule
+\end{tabularx}
+\par
+\subsection{Seguimiento y prioridades}
+Se propone una revisión semanal, una lista compartida de tareas y control de versiones. Los sistemas se integrarán durante todas las fases. Se priorizan el combate, el ciclo completo de partida y el desenlace; si es necesario reducir el alcance, se ajustará primero la cantidad de salas, enemigos y bendiciones.
+Las pruebas comprobarán que el recorrido pueda completarse sin bloqueos, que se conserve el progreso y que los ataques sean reconocibles y evitables.
+\nota{Motor confirmado: Unity 6.4 (6000.4.8f1). Entrega final: 22/12/2026. El inicio del 12/10/2026 es una propuesta, no una fecha de trabajo ya realizado. La dedicación real no se ha registrado por horas; las fechas siguientes corresponden a la previsión inicial.}
+\clearpage
+\subsection{Calendario de desarrollo}
+\nota{\textbf{Planificación inicial.} El calendario y los hitos siguientes conservan la previsión original; no son un registro de las fechas reales de ejecución. A fecha de esta entrega, el MVP ya integra el recorrido completo y el desenlace. La prioridad actual es revisar dificultad, presentación y errores mediante nuevas partidas.}
+Se propone trabajar del \textbf{12 de octubre al 22 de diciembre de 2026}, fecha de entrega final confirmada. Las fases podrán ajustarse en las revisiones semanales; las dos últimas semanas completas se reservan para integración, pruebas y correcciones.
+\begin{center}
+    \begin{tikzpicture}[x=.72cm,y=.57cm]
+        \foreach \s/\d in {1/12-10,2/19-10,3/26-10,4/02-11,5/09-11,6/16-11,7/23-11,8/30-11,9/07-12,10/14-12,11/21-12}{
+                \node[font=\scriptsize\bfseries] at (\s,0){S\s};
+                \node[font=\tiny,rotate=45,anchor=west] at (\s,.55){\d};
+                \draw[gray!20] (\s-.45,-.4)--(\s-.45,-8.5);}
+        \foreach \name/\row/\start/\end in {Diseño y organización/1/1/2,Prototipo en Unity/2/1/3,Ciclo y progresión/3/3/5,Salas y guardianes/4/4/8,Interfaz arte y sonido/5/2/9,Integración y pruebas/6/2/10,Actualización del GDD/7/1/11,Preparación de entrega/8/11/11}{
+                \node[anchor=east,font=\small] at (.4,-\row){\name};
+                \fill[ink!85,rounded corners=2pt] (\start-.35,-\row-.18) rectangle (\end+.35,-\row+.18);}
+    \end{tikzpicture}
+\end{center}
+\nota{Figura 2. Gantt propuesto. Las fechas superiores son el inicio de cada semana (día-mes, 2026). S1--S10 abarcan de lunes a domingo; S11 comprende únicamente el 21 y 22 de diciembre.}
+\subsection*{Hitos previstos}
+\begin{itemize}
+    \item \textbf{01/11:} prototipo de combate operativo en Unity.
+    \item \textbf{15/11:} ciclo de salas, recompensas, muerte y guardado integrado.
+    \item \textbf{06/12:} ambas regiones y el desenlace jugables; cierre de contenido.
+    \item \textbf{07--20/12:} integración, ajuste de dificultad y corrección de errores.
+    \item \textbf{21--22/12:} comprobar ejecutable, actualizar GDD y preparar la entrega.
+\end{itemize}
+\subsection{Criterios de aceptación y revisión}
+Los criterios siguientes orientan la revisión del MVP. El equipo ha probado su funcionamiento durante el desarrollo; las nuevas partidas servirán para detectar errores y valorar dificultad y claridad. La tabla describe resultados esperados, sin atribuirles un registro formal de ejecución.
+\par
+\begingroup\small
+\begin{tabularx}{\linewidth}{p{2.7cm}Y}
+    \toprule\textbf{Prueba} & \textbf{Resultado esperado}                                                                                                  \\\midrule
+    Recorrido               & En 10 generaciones distintas, las salas previstas son accesibles y la escena narrativa precede al jefe final.                \\
+    Muerte y guardado       & Al morir y reiniciar se mantienen recuerdos y mejoras; desaparecen las bendiciones. Comprar descuenta el coste una sola vez. \\
+    Recompensas             & Revisitar una sala no duplica objetos ni permite obtener de nuevo la misma bendición.                                        \\
+    Combate y eco           & Los ataques se anuncian, no atraviesan muros y permiten reacción; cada golpe genera como máximo un eco.                      \\
+    Final                   & Vencer desbloquea el sello; pulsar E inicia una única escena y permite volver al menú sin bloqueos.                          \\\bottomrule
+\end{tabularx}
+\par\endgroup
+\clearpage
+
+\section{Análisis competitivo}
+\subsection{Referentes e identidad}
+Hades e Isaac son referentes de acción y rejugabilidad; Hellblade aporta una referencia narrativa y visual. La propuesta vincula el regreso del roguelite con la renuncia al Valhalla. Se priorizan controles precisos, amenazas comprensibles y recompensas perceptibles, sin intentar igualar el volumen de contenido de estos títulos.
+\subsection{Referencias visuales comentadas}
+\nota{Capturas de las fichas de Steam, para análisis académico. No son recursos del juego.}
+\vspace{.2cm}
+\begin{minipage}[c]{.48\linewidth}\includegraphics[width=\linewidth]{assets/hades.jpg}\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\small\textbf{Hades: combate e intentos.} El contraste y el alcance legible orientan la acción. Aplicación: avisos claros y relación entre intentos e historia; su perspectiva no se reproduce literalmente.\par\footnotesize\href{https://store.steampowered.com/app/1145360/}{Fuente: Hades, Supergiant Games, Steam.}\end{minipage}
+\par\vspace{.6cm}
+\begin{minipage}[c]{.48\linewidth}\includegraphics[width=\linewidth]{assets/isaac.jpg}\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\small\textbf{Isaac: habitaciones y recompensas.} Salas delimitadas y obstáculos reconocibles. Aplicación: selección y conexiones variables, rutas transitables y bendiciones; Björn ataca cuerpo a cuerpo.\par\footnotesize\href{https://store.steampowered.com/app/250900/}{Fuente: Isaac, Nicalis / Edmund McMillen, Steam.}\end{minipage}
+\par\vspace{.6cm}
+\begin{minipage}[c]{.48\linewidth}\includegraphics[width=\linewidth]{assets/hellblade.jpg}\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\small\textbf{Hellblade: viaje personal.} Niebla, paleta apagada y figura aislada expresan soledad. Aplicación: atmósfera y vínculo emocional; no es un competidor directo por su estructura.\par\footnotesize\href{https://store.steampowered.com/app/414340/}{Fuente: Hellblade, Ninja Theory, Steam.}\end{minipage}
+\par\vspace{.4cm}
+\nota{Figura 3. Referencias de combate, estructura y atmósfera. Consulta: 09/10/2026. Derechos de sus respectivos titulares. Enlaces de las imágenes originales en FUENTES\_IMAGENES.md.}
+\clearpage
+\section{Información general del videojuego}
+\par
+\begin{tabularx}{\linewidth}{p{3.5cm}Y}
+    \toprule\textbf{Característica} & \textbf{Diseño y alcance actual}                                                                          \\\midrule
+    Género                          & Roguelite de acción 2D con combate en tiempo real por habitaciones.                                 \\
+    Modalidad                       & Un jugador.                                                                                         \\
+    Perspectiva                     & Cenital; cámara fija por habitación.                                                                \\
+    Plataforma                      & PC, con teclado y ratón.                                                     \\
+    Control                         & Teclado y ratón; mando pendiente de valorar.                                                        \\
+    Público objetivo                & Jóvenes desde 16 años y adultos interesados en acción, fantasía nórdica y aprendizaje por intentos. \\
+    Rejugabilidad                   & Selección y conexión variable de salas y recompensas; mejoras entre intentos.                       \\\bottomrule
+\end{tabularx}
+\par
+\nota{\textbf{Plataforma y modalidad confirmadas.} Según la última aclaración del profesor comunicada al equipo, el proyecto se desarrolla exclusivamente para PC y un solo jugador. No se contempla adaptación a móvil ni multijugador.}
+\subsection{Experiencia del jugador}
+Se busca combinar tensión en combate, satisfacción al aprender patrones y motivación por avanzar en la historia. La dificultad introduce amenazas gradualmente antes de combinarlas. El MVP incluye una guía inicial y consulta de controles; quedan por valorar ayudas adicionales y el equilibrio mediante partidas con jugadores.
+\subsection{Clasificación por edades}
+Se propone \textbf{PEGI 12 como estimación orientativa de diseño}, con violencia fantástica no realista. No es una clasificación oficial: deberá revisarse cuando existan gráficos, sonido y escenas representativos del juego.
+La propuesta contempla golpes de hacha contra adversarios fantásticos y humanoides, sin desmembramientos ni heridas detalladas. El daño se comunica mediante animación, destellos, sonido y pérdida de salud. Según PEGI, la violencia no realista hacia personajes de aspecto humano y determinados combates de fantasía pueden encajar en la categoría de 12 años.
+El tono oscuro y el duelo no justifican por sí solos PEGI 16. Si el desarrollo incorpora violencia de apariencia realista o terror intenso y sostenido, habrá que revisar esta estimación. El público objetivo desde 16 años expresa a quién se dirige la experiencia, no una clasificación obligatoria por contenido.
+\nota{Fuente: PEGI, «What do the labels mean?», consultada el 9 de octubre de 2026. Enlace en las fuentes de consulta.}
+\pendiente{Compatibilidad con mando y ayudas adicionales de dificultad, fuera del alcance actual del MVP. La clasificación orientativa se revisará con el acabado audiovisual definitivo.}
+\clearpage
+\section{Jugabilidad y mecánicas}
+\subsection{Estructura y objetivos}
+Cada intento comienza en el Valhalla, donde se gastan recuerdos en mejoras permanentes. El descenso combina combate, recompensas y encuentros narrativos hasta alcanzar guardianes y completar la historia.
+\begin{center}
+    \begin{tikzpicture}[node distance=.65cm and .8cm]
+        \node[box] (v) {Valhalla\\Preparar intento};
+        \node[box,right=of v] (s) {Sala\\Combatir y explorar};
+        \node[box,right=of s] (r) {Recompensa\\Elegir cómo avanzar};
+        \node[box,below=of s] (d) {Derrota\\Perder bendiciones};
+        \node[box,below=of r] (f) {Guardián final\\Reencuentro};
+        \draw[arr] (v)--(s);\draw[arr] (s)--(r);
+        \draw[arr] (r.north) to[bend right=30] node[above,font=\scriptsize]{Siguiente sala} (s.north);
+        \draw[arr] (s)--(d);\draw[arr] (d.west)-|(v.south);\draw[arr] (r)--(f);
+    \end{tikzpicture}
+\end{center}
+\nota{Figura 4. Ciclo de partida simplificado. La derrota conserva recuerdos no gastados y mejoras permanentes.}
+\subsection{Acciones}
+\par
+\begin{tabularx}{\linewidth}{p{2.3cm}Y}
+    \toprule\textbf{Acción} & \textbf{Regla}                                                                                                                                                                                                      \\\midrule
+    Movimiento              & Ocho direcciones; el cursor orienta el ataque de forma independiente.                                                                                                                                               \\
+    Ataque                  & Golpe de hacha en arco, capaz de alcanzar varios enemigos. No consume recursos; tiene duración e intervalo entre golpes. Daño, alcance y velocidad pueden modificarse.                                              \\
+    Esquiva                 & Desplazamiento breve en la dirección del movimiento o hacia el cursor si Björn está quieto. Invulnerabilidad parcial; permite atravesar enemigos, no muros. Tiene recuperación e impide atacar mientras se ejecuta. \\
+    Interacción             & Activa diálogos, mejoras y recompensas que requieren elección. Un aviso aparece al estar dentro del alcance.                                                                                                        \\\bottomrule
+\end{tabularx}
+\par
+\subsection{Salud y derrota}
+Ataques y trampas reducen la salud. Tras un impacto existe una protección breve para evitar daños consecutivos inmediatos. El contacto corporal con enemigos no causa daño por sí solo.
+La curación no supera el máximo. Si la salud está completa, el objeto permanece en la sala. Al llegar a cero termina el intento y Björn vuelve al Valhalla. La victoria requiere completar el recorrido y resolver el vínculo con Sigrid.
+\clearpage
+
+\subsection{Comportamiento de enemigos}\label{sec:enemigos}
+Se activan al comenzar el combate. Todos anuncian sus ataques y tienen recuperación; no dañan a aliados. La dificultad aumenta mediante colocación y combinaciones, no solo atributos. Los obstáculos y colisiones se rigen por el apartado~\ref{sec:fisicas}.
+\fichavisual{Guerrero errante}{enemigo-guerrero}{\textbf{Función:} presión cuerpo a cuerpo; aparece desde el Umbral.\par\textbf{Patrón:} aproxima, prepara un golpe y queda expuesto tras ejecutarlo.\par\textbf{Respuesta:} esquivar y contraatacar durante la recuperación.\par\textbf{Concepto:} cuero y hierro gastados; el brazo y el hacha deben hacer reconocible la preparación.}{4.4cm}
+\fichavisual{Vigía espectral}{enemigo-vigia}{\textbf{Función:} amenaza a distancia; se introduce en el Umbral.\par\textbf{Patrón:} mantiene distancia y dispara a la posición del jugador; el proyectil no persigue.\par\textbf{Respuesta:} salir de la trayectoria y acercarse entre disparos.\par\textbf{Concepto:} silueta estrecha y foco luminoso en la mano para anticipar el lanzamiento.}{4.4cm}
+\fichavisual{Guardián acorazado}{enemigo-acorazado}{\textbf{Función:} enemigo básico de carga, añadido en las Profundidades; no es un jefe.\par\textbf{Patrón:} señala una dirección, la fija, embiste y se recupera.\par\textbf{Respuesta:} apartarse lateralmente y aprovechar la pausa.\par\textbf{Concepto:} cuerpo compacto y postura inclinada; diferenciarlo del custodio alto con alabarda.}{4.4cm}
+\nota{Conceptos de enemigos generados con IA (ImageGen, 16/10/2026). Son propuestas de silueta y materiales; deberán simplificarse para la vista cenital y animarse con anticipación legible.}
+\clearpage
+\subsection*{Guardianes de región (continuación de 5.4)}
+\fichavisual{Custodio del Umbral}{jefe-custodio}{\textbf{Papel:} jefe de la primera región, centinela firme y obediente a las reglas de acceso.\par\textbf{Patrones:} golpe frontal anunciado y embestida recta con dirección fijada antes de ejecutarse.\par\textbf{Respuesta:} esquivar lateralmente y atacar en recuperación.\par\textbf{Resultado:} permite acceder a las Profundidades y obtener una bendición.\par\textbf{Concepto:} armadura corpulenta, postura erguida y alabarda de silueta larga.}{6cm}
+\fichavisual{Guardián del Vínculo}{jefe-vinculo}{\textbf{Papel:} jefe final; sereno e inflexible, custodia el sello sin actuar por crueldad.\par\textbf{Patrones:} alterna golpes en arco y ondas con huecos transitables. Sus señales indican área o trayectoria; no combina ataques simultáneos inevitables.\par\textbf{Respuesta:} reposicionarse y atacar al terminar la secuencia.\par\textbf{Resultado:} desbloquea el sello; no entrega una recompensa de combate posterior.\par\textbf{Concepto:} figura espectral vertical, marcas luminosas y arma ritual.}{6cm}
+\nota{Conceptos de guardianes generados con IA (ImageGen, 16/10/2026). Los patrones están implementados; el equilibrio de atributos y las animaciones definitivas requieren revisión. La luz y las marcas son propuestas visuales, no habilidades adicionales.}
+\subsubsection*{Criterio común de implementación}
+La lógica distingue preparación, ejecución y recuperación. Las duraciones actuales permiten responder con el movimiento y la esquiva de Björn, y se revisarán mediante nuevas partidas. El aviso debe seguir siendo visible entre efectos, obstáculos y otros enemigos; la estética no sustituye las señales de combate.
+\clearpage
+\subsection{Bendiciones y mejoras}\label{sec:bendiciones}
+Se ofrecen en recompensas y tras el primer guardián. Se elige una opción y su efecto se aplica automáticamente. Cada bendición se obtiene una vez por intento; todas se pierden al morir. Las imágenes proponen iconos para selección y HUD, no objetos de inventario.
+\fichavisual{Filo del guerrero}{bendicion-filo}{Aumenta el daño del hacha. \textbf{Lectura visual:} filo ámbar y silueta angular; refuerza la idea de impacto. El incremento se ajustará en pruebas.}{2.35cm}
+\fichavisual{Escarcha de Hel}{bendicion-escarcha}{Ralentiza a enemigos básicos alcanzados; no afecta a jefes. \textbf{Lectura visual:} cristal ramificado y azul helado; forma distinta del resto de iconos.}{2.35cm}
+\fichavisual{Paso del cuervo}{bendicion-cuervo}{Reduce la recuperación de la esquiva. \textbf{Lectura visual:} pluma y trazos de desplazamiento. No permite atravesar muros ni cambia la regla de invulnerabilidad parcial.}{2.35cm}
+\fichavisual{Vigor del caído}{bendicion-vigor}{Aumenta la salud máxima y recupera la cantidad añadida. \textbf{Lectura visual:} núcleo de piedra en forma de corazón; no confundir con el frasco de curación.}{2.35cm}
+\fichavisual{Eco del hacha}{bendicion-eco}{Repite una vez el área del golpe en su posición original, con retraso y menor daño. No genera nuevos ecos. \textbf{Lectura visual:} un hacha y una sola repetición translúcida.}{2.35cm}
+\nota{Iconos conceptuales generados con IA (ImageGen, 16/10/2026); no definitivos.}
+\begingroup\small
+\textbf{Sinergia:} Eco + Escarcha facilita que el enemigo permanezca en el área. El eco también ralentiza, sin acumular intensidad, y respeta obstáculos. Daño y retraso se ajustarán en pruebas.
+\textbf{Mejoras permanentes:} se compran con recuerdos, con límites de salud o daño. Morir no concede mejoras automáticamente. Salud y daño disponen de niveles y costes implementados; su equilibrio seguirá revisándose.
+\par\endgroup
+\subsection{Colisiones y físicas}\label{sec:fisicas}
+\begingroup\small
+Movimiento 2D sin saltos ni gravedad. Muros bloquean movimiento, esquiva y golpes; los proyectiles básicos desaparecen al impactar. Los enemigos bloquean movimiento normal, no esquiva. Los pinchos alternan estados con aviso previo y dañan solo a Björn si no es invulnerable. La decoración no bloquea salvo identificación como obstáculo sólido. Debe existir espacio transitable para reaccionar.
+\par\endgroup
+\clearpage
+\section{Historia y lore}
+\subsection{Ambientación}
+El mundo adapta libremente la mitología nórdica. El Valhalla representa la gloria y el vínculo de Björn; Hel es el destino de su búsqueda. No se plantea como castigo moral ni se presenta a Sigrid como prisionera. En esta adaptación, la elección de Björn para el Valhalla deja una marca espiritual cuyo anclaje es un sello custodiado en Hel. La marca provoca su regreso al ser derrotado; solo su renuncia voluntaria ante el sello puede romperla. Son reglas ficticias del juego, no afirmaciones sobre la mitología.
+\subsection{Prólogo}
+Björn cae en batalla y es elegido para el Valhalla. Al descubrir que Sigrid está en Hel, abandona su recompensa para reunirse con ella.
+\subsection{Desarrollo}
+El protagonista atraviesa regiones custodiadas y recupera recuerdos de su vida compartida. Las derrotas lo devuelven al Valhalla: comprende que la misma fuerza que le da otra oportunidad impide que permanezca con Sigrid. Un encuentro narrativo obligatorio antes del jefe final revela el sello y permite a Björn comprender el precio de la renuncia.
+\subsection{Epílogo}
+Derrotar al Guardián del Vínculo desbloquea el sello. El jugador se acerca y pulsa E para confirmar la renuncia de Björn al retorno. Comienza una escena breve de reencuentro con Sigrid, por decisión compartida, y se muestra la pantalla final. Ambos siguen muertos. No hay combate después de romper el sello; la pérdida del retorno afecta al desenlace, no borra el progreso guardado. Continuar desde el menú permite repetir un descenso, tratado como rejugabilidad y no como continuación del epílogo.
+\subsection{Narración y escenas}
+El MVP presenta la historia mediante texto: prólogo, tres fragmentos opcionales, inscripción obligatoria y reencuentro final. El diario permite releer los contenidos descubiertos desde la pausa. Los descubrimientos narrativos se conservan entre intentos y son independientes de los recuerdos utilizados como moneda. No se incluyen voces ni cinemáticas animadas.
+\nota{Los textos, el sello y la resolución están integrados. Quedan por revisar su claridad y ritmo con jugadores e incorporar los recursos visuales definitivos.}
+\clearpage
+\section{Diseño de niveles}
+\subsection{Recorrido implementado}
+El MVP comprende el Valhalla como base y dos regiones de combate: Umbral de Hel y Profundidades de Hel. Ambas regiones son jugables y la base no sustituye a ninguna. Cada intento contiene 7 salas en el Umbral y 8 en las Profundidades, más el Valhalla: 16 habitaciones en total. Las conexiones y la selección de diseños varían entre intentos.
+\par
+\begin{tabularx}{\linewidth}{p{3cm}Y Y}
+    \toprule\textbf{Zona} & \textbf{Objetivo y desafíos}                                                          & \textbf{Función narrativa}                                                    \\\midrule
+    Valhalla              & Preparar el intento, gastar recuerdos e iniciar el descenso. Sin combate obligatorio. & Lugar de retorno y representación del vínculo.                                \\
+    Umbral de Hel         & 5 salas de combate, 1 refugio de recompensa y 1 del Custodio del Umbral.                      & Introducir reglas, guerrero errante y vigía; aprender distancia y esquiva.    \\
+    Profundidades de Hel  & 5 salas de combate, 1 refugio de recompensa, 1 narrativa y 1 del Guardián del Vínculo.        & Combinar los tres enemigos y trampas; revelar el sello y reunirse con Sigrid. \\\bottomrule
+\end{tabularx}
+\par
+\begin{center}
+    \begin{tikzpicture}[node distance=.7cm and .75cm]
+        \node[box] (v){Valhalla};
+        \node[box,below=of v] (a){Umbral de Hel\\Salas variables};
+        \node[box,right=of a] (r){Refugio\\Recompensa / recuerdo};
+        \node[box,below=of a] (g){Custodio del Umbral};
+        \node[box,below=of g] (b){Profundidades de Hel\\Salas variables};
+        \node[box,right=of b] (r2){Refugio\\Recompensa / recuerdo};
+        \node[box,below=of b] (n){Inscripción obligatoria};
+        \node[box,below=of n] (f){Guardián del Vínculo\\Sello y reencuentro};
+        \draw[arr](v)--(a);\draw[arr](a)--(g);\draw[arr](g)--(b);\draw[arr](b)--(n);\draw[arr](n)--(f);
+        \draw[arr,<->](a)--(r);\draw[arr,<->](b)--(r2);
+    \end{tikzpicture}
+\end{center}
+\nota{Figura 5. Esquema del orden de progresión. Los refugios forman parte de las salas de cada región; sus conexiones concretas varían. La inscripción precede al guardián final. Toda derrota permite regresar al Valhalla.}
+
+\clearpage
+\subsection{Apariencia conceptual de los escenarios}
+Las vistas elevadas exploran materiales, luz y distribución visual. No son mapas exactos ni capturas: el recorrido lógico y el boceto funcional determinan las conexiones y colisiones.
+\conceptonivel{Valhalla: base de preparación}{nivel-valhalla}{\textbf{Identidad:} madera, piedra y luz ámbar.\par\textbf{Uso:} lugar de retorno, compras e inicio del descenso, sin combate obligatorio.\par\textbf{Lectura:} altar reconocible, circulación amplia y salida clara. El tono cálido contrasta con Hel.}
+\conceptonivel{Umbral de Hel: primera región}{nivel-umbral}{\textbf{Identidad:} ruinas de piedra gris, niebla exterior y verdes azulados.\par\textbf{Uso:} introducir combate, distancias y esquiva.\par\textbf{Lectura:} espacio central amplio, pocos obstáculos y puertas distinguibles; la niebla no debe ocultar amenazas.}
+\conceptonivel{Profundidades de Hel: segunda región}{nivel-profundidades}{\textbf{Identidad:} basalto oscuro, monolitos y luz fría localizada.\par\textbf{Uso:} combinar enemigos y trampas hasta el sello.\par\textbf{Lectura:} obstáculos separados y rutas alternativas; suelo, pinchos y avisos deben seguir siendo visibles pese a la atmósfera oscura.}
+\nota{Tres conceptos de entorno generados con IA (ImageGen, 16/10/2026). La vista oblicua permite estudiar volúmenes; el juego mantiene cámara cenital fija. Ornamentos y desniveles ilustrados no añaden saltos ni nuevas mecánicas.}
+\clearpage
+\subsection{Habitaciones y dificultad}
+Hay 6 diseños de sala de combate por región: cada intento selecciona 5 sin repetir y varía conexiones compatibles. Se añaden 2 refugios de recompensa, 2 arenas y 1 sala narrativa: 17 diseños en total, más Valhalla; cada intento utiliza 15 de ellos, además de la base. La generación garantiza acceso a todas las salas y al jefe; la sala narrativa de las Profundidades debe visitarse antes del combate final. Los desvíos no añaden salas al recuento. El sello y Sigrid aparecen en la arena final tras vencer.
+El Umbral introduce al guerrero errante y después al vigía, con espacios amplios; las Profundidades añaden al acorazado y combinan amenazas con pinchos. No debe existir daño inevitable al entrar.
+\par
+Los patrones de los guardianes se detallan en las fichas del apartado~\ref{sec:enemigos}. Los avisos y la recuperación están implementados; se revisará que den margen suficiente para responder en las arenas.
+\par
+Björn aparece en el Valhalla al iniciar o reiniciar un intento. Sigrid aparece en recuerdos y al final. Los eventos narrativos esenciales mantienen un orden coherente aunque varíen las salas.
+\subsection{Boceto funcional de una sala}
+\begin{center}
+    \begin{tikzpicture}[x=.72cm,y=.72cm]
+        \fill[pale] (0,0) rectangle (12,7);
+        \draw[very thick,ink] (0,0) rectangle (12,7);
+        \draw[white,line width=5pt] (0,3)--(0,4);\draw[white,line width=5pt] (12,3)--(12,4);
+        \node[anchor=west,font=\small] at (.2,4.15){Entrada};
+        \node[anchor=east,font=\small] at (11.8,3.5){Salida};
+        \fill[muted!60] (4,1) rectangle (5,2.5);\fill[muted!60] (7,4.5) rectangle (8,6);
+        \node[font=\scriptsize] at (4.5,.6){Obstáculo};
+        \draw[fill=gold!35,draw=gold] (6,1) rectangle (8,2);\node[font=\scriptsize] at (7,1.5){Pinchos};
+        \node[circle,fill=ink,text=white] at (2,3.5){B};
+        \node[circle,draw=ink] at (8,3){E};\node[circle,draw=ink] at (9,5){E};
+        \node[draw=gold,diamond,fill=gold!20] at (10,1.5){R};
+        \draw[arr,dashed] (2,3.5)--(5.5,3.5)--(6,5.5);
+    \end{tikzpicture}
+\end{center}
+\nota{Figura 6. Boceto propio, sin escala. B: Björn; E: enemigo; R: posible recompensa al completar. La flecha ilustra una ruta libre. Los símbolos no representan el estilo artístico.}
+La colocación evita enemigos pegados a la entrada, deja espacio para esquivar y mantiene accesibles las recompensas. Las puertas se desbloquean al terminar el combate.
+\clearpage
+
+\section{Descripción de personajes}
+\begin{center}\includegraphics[width=.88\linewidth,height=7cm,keepaspectratio]{assets/protagonistas-concepto.jpg}\end{center}
+\nota{Figura 7. Björn (izquierda) y Sigrid (derecha). Conceptos generados con IA mediante ImageGen el 09/10/2026. No son sprites ni diseños definitivos.}
+\subsection{Björn}
+Único personaje controlable. Adulto robusto, cuero, metal desgastado y hacha; su silueta y orientación deben leerse desde arriba. Es reservado y perseverante, con una determinación que puede convertirse en obstinación. Busca reunirse con Sigrid, no conquistar Hel. Sus atributos son salud, daño y velocidades de movimiento y ataque. Comprende que debe renunciar a su retorno para elegir dónde permanecer.
+\subsection{Sigrid}
+Personaje no jugable: aparece en recuerdos y al final, no acompaña en combate. Adulta con ropa sencilla, postura firme y expresión serena; su detalle visual distintivo se decidirá al producir el arte. Es afectuosa, capaz de cuestionar a Björn y preocupada por el coste de su búsqueda. Compartieron su vida; los recuerdos y el reencuentro ya cuentan con diálogos integrados, pendientes de revisión de ritmo y claridad. Participa en la decisión final y no es solo una recompensa.
+\subsection{Enemigos y guardianes}
+Sus fichas individuales, conceptos y patrones figuran en el apartado~\ref{sec:enemigos}. Los guardianes protegen el orden del reino; sus motivaciones no se basan en crueldad.
+\subsection*{Adaptación al juego}
+Simplificar detalles y comprobar siluetas al tamaño de pantalla; retratos narrativos podrán conservar más detalle que los personajes cenitales. La elección entre pixel art e ilustración 2D dependerá de la capacidad de producción. Los conceptos no obligan a reproducir ese nivel de acabado.
+\clearpage
+
+\section{Elementos y recursos}
+\subsection{Equipamiento, consumibles y progreso}
+No hay inventario con gestión de espacio. Los recuerdos se acumulan en un contador; gastarlos no borra escenas descubiertas. Las bendiciones se representan y describen individualmente en el apartado~\ref{sec:bendiciones}.
+\fichavisual{Hacha de Björn}{recurso-hacha}{\textbf{Uso:} arma inicial y principal, modificable mediante mejoras y bendiciones. No se sustituye inicialmente por otras armas.\par\textbf{Persistencia:} disponible en cada intento.\par\textbf{Concepto:} hierro usado y mango de madera; silueta simple, distinta del icono luminoso de Filo.}{3.5cm}
+\fichavisual{Recuerdos: recurso de mejora}{recurso-recuerdo}{\textbf{Obtención:} encuentros y exploración; se gastan en el Valhalla. Lo no gastado se conserva al morir.\par\textbf{Concepto:} fragmento ámbar irregular para lectura como recurso recogible. Es una propuesta visual, no una nueva regla narrativa.}{3.5cm}
+\fichavisual{Curación}{recurso-curacion}{\textbf{Obtención:} recompensas del recorrido; se recoge por contacto solo si falta salud. No supera el máximo y permanece en la sala si Björn está sano.\par\textbf{Persistencia:} no se almacena entre intentos.\par\textbf{Concepto:} frasco redondeado, distinguible del recuerdo y del icono de Vigor.}{3.5cm}
+\fichavisual{Punto de mejoras permanentes}{recurso-altar}{\textbf{Uso:} interactuar en el Valhalla abre las compras; mostrar recuerdos disponibles, coste y nivel.\par\textbf{Concepto:} altar bajo cuadrado con luz cálida. Una compra descuenta su coste una sola vez; el estado adquirido queda guardado.}{3.5cm}
+\nota{Conceptos generados con IA (ImageGen, 16/10/2026). Formas y materiales conceptuales; las cantidades, costes y límites del MVP están implementados y su equilibrio se revisará con nuevas partidas.}
+\clearpage
+\subsection{Escenario y activadores}
+\fichavisual{Puerta de sala}{recurso-puerta}{Al entrar en combate pendiente se bloquea; tras derrotar a todos los enemigos se abre. \textbf{Concepto:} marco pétreo y hojas de hierro. Los estados cerrado/abierto se distinguirán por posición y animación, no solo por color.}{3cm}
+\fichavisual{Trampa de pinchos}{recurso-pinchos}{Alterna reposo, aviso y activación; daña según las reglas de colisión. \textbf{Concepto:} placa cuadrada y púas visibles; el aviso deberá añadir movimiento o señal de forma antes del daño.}{3cm}
+\fichavisual{Punto narrativo}{recurso-narrativo}{La interacción muestra un recuerdo o diálogo; el progreso narrativo se guarda por separado de la moneda. \textbf{Concepto:} estela estrecha con foco luminoso, diferenciada del altar de compra y del sello final.}{3cm}
+\fichavisual{Sello del vínculo}{recurso-sello}{Derrotar al guardián final lo habilita. Acercarse y pulsar E confirma la renuncia e inicia una única escena de reencuentro, sin combate posterior. \textbf{Concepto:} piedra circular con anillos y luz central; el aviso indica cuándo está disponible.}{3cm}
+\nota{Conceptos generados con IA (ImageGen, 16/10/2026). Son elementos del escenario, no objetos que se transporten. Muros y decoración se ilustran en los conceptos de nivel.}
+\subsection{Eventos y compatibilidades}
+Completar una sala no repite eventos ni duplica recompensas. El primer guardián abre la región siguiente; el último habilita el sello. Las mejoras permanentes forman los atributos de base y las bendiciones diferentes pueden coexistir durante un intento, sin repetir una misma bendición. Eco + Escarcha se describe en~\ref{sec:bendiciones}. Las fórmulas y frecuencias se ajustarán en pruebas.
+\clearpage
+\section{Interacción y navegación}
+\subsection{Cámara y pantallas}
+La cámara cenital permanece fija en cada habitación y muestra el área de combate. El cambio de sala mantiene la continuidad del recorrido. Deben verse los peligros y las salidas sin que el HUD los oculte.
+\par
+\begin{tabularx}{\linewidth}{p{3.4cm}Y}
+    \toprule\textbf{Pantalla} & \textbf{Opciones y función}                                                        \\\midrule
+    Presentación inicial      & Da paso al menú principal; se puede omitir. \\
+    Menú principal            & Jugar, Opciones, Créditos y Salir. \\
+    Jugar                     & Nueva partida, Continuar y Volver. Continuar requiere guardado. \\
+    Opciones y controles      & Música, efectos, impactos opcionales y consulta de controles; regreso al origen. \\
+    Créditos                  & Integrantes del equipo y regreso al menú principal. \\
+    Partida y pausa            & Valhalla y descenso; Reanudar, Diario, Opciones, volver al Valhalla o al menú. \\
+    Mejoras permanentes       & Recuerdos, costes y niveles de salud y daño; se abre en el Valhalla. \\
+    Selección de bendición    & Tres opciones; permite elegir o cerrar sin consumir la recompensa. \\
+    Derrota y final           & Volver al Valhalla o al menú. Tras el final, otro descenso queda fuera del epílogo. \\\bottomrule
+\end{tabularx}
+\par
+\subsection{Guardado y confirmaciones}
+Nueva partida solicita confirmación si sustituye progreso. Abandonar un descenso desde pausa y salir del juego también requieren confirmar; cancelar conserva el estado actual.
+El progreso permanente se guarda al recoger recuerdos, comprar mejoras y confirmar descubrimientos narrativos o el desenlace. No se conserva un descenso a medias: Continuar comienza en el Valhalla con los datos guardados. Al abandonar se pierden las bendiciones y los objetos sin recoger. Si falla una escritura, la acción no se confirma y puede reintentarse. Los ajustes de sonido se guardan por separado y se mantienen al iniciar una nueva partida.
+\subsection{Navegación entre menús}
+El siguiente diagrama representa pantallas, no conexiones entre niveles. Opciones vuelve al menú desde el que se abrió. Las mejoras permanentes se cierran al terminar las compras. La selección de bendición permite confirmar una elección o volver al juego y decidir más tarde, conservando la oferta. Prólogo y guía aparecen al comenzar una nueva partida; el diario se consulta desde la pausa.
+\clearpage
+\subsection*{Diagrama de navegación entre pantallas}
+\textbf{A. Menús generales}
+\begin{center}
+    \begin{tikzpicture}[every node/.append style={font=\small},tag/.style={fill=white,inner sep=2pt,font=\scriptsize\bfseries}]
+        \node[box] (exit) at (-3.2,0) {Cerrar juego};
+        \node[box] (opt) at (3.2,0) {Opciones};
+        \node[box] (main) at (-3.2,-2) {Menú principal};
+        \node[box] (pause) at (3.2,-3.6) {Pausa};
+        \node[box] (choose) at (-3.2,-3.6) {Jugar};
+        \node[box] (credits) at (3.2,-1.7) {Créditos};
+        \node[box] (play) at (-3.2,-5.2) {Partida};
+        \draw[arr] (main)--node[tag]{3}(exit);
+        \draw[arr,<->] (main.north east)--node[tag]{2}(opt.south west);
+        \draw[arr] (main)--(choose);\draw[arr] (choose)--node[tag]{1}(play);
+        \draw[arr,<->] (main.east)--node[tag]{12}(credits.west);
+        \draw[arr,<->] (play.north east)--node[tag]{4}(pause.south west);
+        \draw[arr,<->] (pause.east)--(5.3,-3.6)--node[tag]{5}(5.3,0)--(opt.east);
+        \draw[arr] (pause)--node[tag]{6}(main);
+    \end{tikzpicture}
+\end{center}
+\begingroup\small
+\textbf{1} Jugar: Nueva partida / Continuar. \textbf{2} Abrir opciones / Volver al inicio.
+\textbf{3} Salir y confirmar. \textbf{4} Esc / Reanudar.
+\textbf{5} Abrir opciones / Volver a pausa. \textbf{6} Volver al menú; confirmar si hay descenso. \textbf{12} Consultar créditos / Volver.
+\par\endgroup
+\vspace{.4cm}
+\textbf{B. Pantallas durante la partida}
+\begin{center}
+    \begin{tikzpicture}[tag/.style={fill=white,inner sep=2pt,font=\scriptsize\bfseries}]
+        \node[box] (play) at (0,0) {Partida};
+        \node[box] (upgrade) at (-5,0) {Mejoras\\del Valhalla};
+        \node[box] (blessing) at (5,0) {Selección\\de bendición};
+        \node[box] (death) at (-3,-2.3) {Derrota};
+        \node[box] (ending) at (3,-2.3) {Final};
+        \node[box] (main) at (0,-4.6) {Menú principal};
+        \draw[arr,<->] (play)--node[tag]{7}(upgrade);
+        \draw[arr,<->] (play)--node[tag]{8}(blessing);
+        \draw[arr,<->] (play.south west)--node[tag]{9}(death.north east);
+        \draw[arr] (play.south east)--node[tag]{10}(ending.north west);
+        \draw[arr] (death.south east)--node[tag]{11}(main.north west);
+        \draw[arr] (ending.south west)--node[tag]{11}(main.north east);
+    \end{tikzpicture}
+\end{center}
+\begingroup\small
+\textbf{7} Interactuar en el Valhalla / Cerrar mejoras.
+\textbf{8} Activar recompensa / Confirmar bendición.
+\textbf{9} Salud agotada / Regresar al Valhalla.
+\textbf{10} Derrotar al jefe final e interactuar con el sello. \textbf{11} Volver al menú principal.
+\par\endgroup
+\nota{Figura 8. Navegación principal del MVP, simplificada. La presentación inicial precede al menú; el prólogo y la guía preceden al primer juego. Las lecturas y el diario detienen la acción. Opciones vuelve a su origen. Se omiten los paneles de confirmación y error; las flechas dobles indican ida y regreso.}
+\clearpage
+\subsection{Interfaz durante la partida}
+\begin{center}
+    \begin{tikzpicture}[x=.95cm,y=.95cm]
+        \fill[pale] (0,0) rectangle (14,7.5);\draw[ink,thick] (0,0) rectangle (14,7.5);
+        \fill[ink!15] (.5,6.6) rectangle (3.6,7);\fill[ink] (.5,6.6) rectangle (2.7,7);
+        \node[anchor=west,font=\small] at (.5,6.25){1 · Salud};
+        \node[anchor=west,font=\small] at (.5,5.7){2 · Recuerdos: 120};
+        \draw[gold,fill=gold!25] (5,6.7) rectangle (10,7.1);\node[font=\small] at (7.5,6.25){6 · Salud del guardián};
+        \draw[ink,fill=white] (10.3,6.1) rectangle (13.5,7.1);
+        \node[font=\small] at (2.1,5.1){3 · Bendiciones};
+        \node[circle,fill=ink,text=white] at (6,3.5){B};
+        \node[draw=gold,fill=white,font=\small] at (7,1.3){5 · E: interactuar};
+        \node[font=\small] at (11.9,6.6){4 · Esquiva};
+    \end{tikzpicture}
+\end{center}
+\nota{Figura 9. Boceto propio del HUD; valores ilustrativos, sin escala ni estilo artístico definitivo.}
+Salud, recuerdos y resumen de bendiciones aparecen arriba a la izquierda; la esquiva, arriba a la derecha. El aviso de interacción ocupa la zona inferior y la barra de jefe solo aparece durante su combate. La pausa muestra el recorrido y acceso al diario.
+Daño, curación y recompensas cuentan con señales visuales y sonoras provisionales. Los avisos combinan forma o texto para no depender solo del color.
+\subsection{Controles del MVP}
+\par
+\begin{tabularx}{\linewidth}{Y Y}
+    \toprule\textbf{Acción} & \textbf{Entrada}            \\\midrule
+    Moverse / orientar      & WASD / movimiento del ratón \\
+    Atacar / esquivar       & Clic izquierdo / espacio    \\
+    Interactuar / pausa     & E / Esc                     \\
+    Seleccionar en menús    & Ratón y clic izquierdo      \\\bottomrule
+\end{tabularx}
+\par
+Los botones responden visualmente al cursor y las opciones no disponibles aparecen desactivadas. La reasignación de teclas y el mando están pendientes de valorar.
+\clearpage
+\section{Otras consideraciones}
+\begingroup\small\setlength{\parskip}{4pt}
+\subsection{Dirección artística y sonido}
+Se propone fantasía oscura 2D con lectura clara desde arriba. El Valhalla puede usar tonos cálidos y dorados; Hel, fríos y apagados. Amenazas y recompensas deben destacar sobre el fondo. Pixel art o ilustración 2D queda pendiente de elegir.
+El MVP integra efectos diferenciados para combate, recompensas e interacción, además de música ambiental y de guardianes. El audio es provisional: quedan por revisar mezcla, repetición y claridad durante partidas. No se incluyen voces y los avisos de peligro también son visuales. Las ilustraciones del GDD son conceptos; los gráficos y animaciones del juego siguen pendientes de acabado definitivo.
+\subsection{Herramientas y recursos externos}
+El desarrollo se realiza en \textbf{Unity 6.4 (6000.4.8f1)}, con un proyecto 2D para PC y programación en \textbf{C\#}. La revisión del editor queda registrada en el proyecto. Se mantiene \textbf{Visual Studio Community} como herramienta prevista para C\#. Las herramientas para producir el arte y el sonido definitivos quedan por concretar. Las fuentes y licencias de recursos externos deben conservarse junto con su procedencia y modificaciones.
+\subsection{Calidad y evidencias de trabajo}
+El videojuego es para un jugador y no contempla funciones en línea. Se priorizan el recorrido completo, las colisiones, las conexiones entre salas, la combinación de mejoras y el guardado. Los criterios de revisión figuran en 2.5. El equipo ha realizado pruebas de funcionamiento del MVP durante el desarrollo. Quedan por ampliar las partidas con jugadores y recoger incidencias y observaciones de dificultad, claridad y ritmo; no se presenta un recuento formal de pruebas.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{p{3.1cm}Y}
+    \toprule\textbf{Área de trabajo} & \textbf{Documentación y seguimiento}                                                                                   \\\midrule
+    Coordinación                       & Responsables, tareas y revisiones del cronograma del apartado 2.                                                     \\
+    Resolución de problemas            & Decisiones de diseño, alternativas y resultados de pruebas de combate, salas y guardado.                             \\
+    Comunicación                       & GDD actualizado, diagramas de navegación y explicación de cambios entre versiones.                                   \\
+    Uso de recursos                    & Procedencia de imágenes, licencias de recursos incorporados al juego e identificación del contenido generado con IA. \\\bottomrule
+\end{tabularx}
+\par\endgroup
+\nota{Las prácticas y evidencias anteriores se integran en el trabajo y en el contenido del GDD, conforme a las instrucciones de evaluación. La tabla describe el seguimiento del trabajo; no sustituye los resultados de una evaluación ni un registro de pruebas.}
+\subsection{Estado final del documento}
+Esta versión definitiva recoge el diseño de referencia de \textit{El Último Descenso} y el estado del proyecto en el momento de la entrega. El MVP permite completar el recorrido del juego, con combate, progresión, guardado y desenlace integrados. Se conservan la organización del equipo y la planificación originales como referencia del desarrollo.
+
+El carácter definitivo corresponde al GDD presentado para su corrección. Para completar el acabado quedan por sustituir los gráficos provisionales, incorporar las animaciones definitivas, revisar la mezcla sonora y ajustar la dificultad. Las partidas con jugadores servirán para valorar la claridad de controles y avisos, el ritmo del recorrido y la comprensión de la historia.
+\subsection*{Fuentes y procedencia}
+\begingroup\footnotesize\raggedright
+\textbf{Requisitos:} InstruccionesGDD.pdf y tarea de entrega preliminar de EVI en Poliformat; aclaraciones de clase facilitadas por el equipo. \textbf{Tecnología:} \href{https://poliformat.upv.es/access/content/group/DOC_33422_2026/Practicas/instalacionUnity.pdf}{Instalación de Unity}, pp. 4--6 (consulta: 10/10/2026).\par
+\textbf{Consulta:} \href{https://pegi.info/what-do-the-labels-mean}{PEGI: significado de las etiquetas}; \href{https://www.supergiantgames.com/games/hades/}{Hades (Supergiant Games)}; \href{https://store.steampowered.com/app/250900/}{Isaac (Steam)}; \href{https://store.steampowered.com/app/414340/}{Hellblade (Steam)}. Enlaces de las capturas en la figura 3.\par
+Diagramas del proyecto; capturas de terceros para análisis; conceptos de personajes, escenarios, bendiciones y recursos generados con IA. Procedencia y condiciones de uso detalladas en el registro de imágenes adjunto al código fuente.
+\endgroup
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+namespace ElUltimoDescenso
+{
+    public static class PlayerGuide
+    {
+        public const string FirstSteps = "1 · PREPARA EL DESCENSO\nAcércate al altar y pulsa E para comprar salud o daño. Las mejoras se conservan al morir. La puerta derecha inicia el descenso.\n\n2 · COMBATE Y ESQUIVA\nMuévete con WASD y apunta con el ratón. Mantén el clic izquierdo para atacar. Espacio te permite esquivar. Solo estás protegido al inicio de la esquiva.\n\n3 · RECOGE Y EXPLORA\nDespeja cada sala para recuperar hasta 20 de salud o 40 si derrotas a un jefe. Recoge los cristales (20 s) y las pociones (15 s) por contacto. Pulsa E ante altares y pergaminos. TAB abre el mapa. Esc abre la pausa, el diario y las opciones.";
+        public const string Controls = "WASD · Moverse\nRatón · Orientar el hacha\nClic izquierdo · Atacar. Mantén pulsado para repetir\nEspacio · Esquivar hacia el movimiento o, estando quieto, hacia el cursor\nE · Interactuar con mejoras, bendiciones, lecturas y sello\nTAB · Abrir o cerrar el mapa durante el descenso\nEsc · Pausa o volver desde opciones y controles\n\nLos muros bloquean movimiento, esquiva y golpes. La esquiva atraviesa enemigos y protege solo durante parte de su duración. Los avisos anuncian el ataque antes de ejecutarlo; el contacto corporal normal no causa daño.\n\nRecoge cristales azules (20 s) y pociones (15 s) por contacto. Parpadean los últimos 5 s. Lee los pergaminos con E. Completa los cinco encuentros de cada región. Pulsa TAB para localizar las salas pendientes. Al despejar una sala recuperas hasta 20 de salud y al vencer a un jefe, hasta 40.\n\nLos recuerdos recogidos, mejoras y descubrimientos se conservan. Al continuar vuelves al Valhalla y empiezas otro descenso. El diario permite releer la historia.";
+    }
+}

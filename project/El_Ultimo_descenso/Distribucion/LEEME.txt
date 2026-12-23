@@ -1,0 +1,29 @@
+EL ÚLTIMO DESCENSO · Guía de juego
+
+INICIO
+Extrae la carpeta completa antes de jugar. Conserva el ejecutable junto a su carpeta de datos y bibliotecas.
+En Linux x86-64 abre Jugar.sh o ejecuta ./Jugar.sh desde esta carpeta.
+Si faltan permisos, ejecuta chmod +x Jugar.sh ElUltimoDescenso.x86_64
+El lanzador usa la resolución del monitor principal detectada por xrandr. Si no está disponible, utiliza 1920 × 1080.
+Para jugar en ventana a 1280 × 720, ejecuta ./Jugar.sh --ventana
+En la edición de Windows, abre ElUltimoDescenso.exe.
+
+PARTIDAS
+En Linux usa siempre Jugar.sh. El ejecutable directo puede utilizar otro perfil.
+El perfil estable está en ~/.config/ElUltimoDescenso o en el directorio equivalente de XDG_CONFIG_HOME.
+Si jugaste con Jugar.sh en la v0.19.0, antes de crear una partida puedes ejecutar ./Jugar.sh --importar-019
+Esto copia el progreso de pruebas una sola vez. Conserva el original y rechaza la copia si ya hay progreso estable.
+Continuar te lleva al Valhalla con tus recuerdos, mejoras permanentes y descubrimientos.
+Nueva partida sustituye el progreso del perfil activo tras confirmar.
+
+CONTROLES
+WASD mueve a Björn. Apunta con el ratón y mantén el clic izquierdo para atacar.
+Espacio permite esquivar. La protección solo dura al inicio de la esquiva.
+E permite interactuar con altares, pergaminos, la inscripción y el sello.
+TAB muestra el mapa. Esc abre la pausa para consultar el diario, los controles y las opciones.
+
+EL DESCENSO
+Sal por la derecha del Valhalla. Despeja cinco encuentros por región para abrir el camino al jefe.
+Al despejar una sala recuperas hasta 20 de salud. Si derrotas a un jefe recuperas hasta 40.
+Recoge los recuerdos azules antes de 20 segundos y las pociones antes de 15. Parpadean durante los últimos 5 segundos.
+Las bendiciones duran un intento. Invierte recuerdos en el altar del Valhalla para mejorar de forma permanente.

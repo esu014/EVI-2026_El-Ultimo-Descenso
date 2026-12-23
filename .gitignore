@@ -1,0 +1,119 @@
+
+# ==========================================
+# UNITY - GENERATED FILES
+# ==========================================
+
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/*.mp4
+**/*.png
+**/*.zip
+
+# ==========================================
+# BUILDS
+# ==========================================
+
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ee]xported[Oo]bj/
+
+*.apk
+*.aab
+*.app
+
+# ==========================================
+# IDE
+# ==========================================
+
+.vs/
+.idea/
+.vscode/
+.gradle/
+.consulo/
+
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.DotSettings.user
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+*.tmp
+*.log
+sysinfo.txt
+mono_crash.*
+crashlytics-build.properties
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# UNITY CACHE
+# ==========================================
+
+**/[Aa]ssets/Plugins/Editor/JetBrains*
+**/[Aa]ssets/Unity.VisualScripting.Generated/
+**/[Aa]ssets/Addressables_Temp*/
+**/UIElementsSchema/
+
+# ==========================================
+# IMPORTANT - KEEP TRACKED
+# ==========================================
+
+# Assets/
+# Packages/
+# ProjectSettings/
+# *.meta
+# Packages/manifest.json
+# Packages/packages-lock.json
+
+
+# ==========================================
+# ENVIRONMENT
+# ==========================================
+
+.env
+.env.local
+
+# ==========================================
+# LATEX
+# ==========================================
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.synctex
+*.out
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.pdf
